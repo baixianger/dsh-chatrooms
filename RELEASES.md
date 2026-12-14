@@ -2,6 +2,10 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
+## 0.1.0-rc.14 · 2026-12-15
+
+Chat rc.46: removed the member-selection helper line and its Clear selection control.
+
 ## 0.1.0-rc.13 · 2026-12-14
 
 Webhooks rc.5: adds the missing `./client` export so the Webhook settings page actually loads in a host.
