@@ -1,0 +1,58 @@
+{
+  "name": "dsh-rooms",
+  "version": "0.1.0-rc.9",
+  "description": "Install Bridge, Weave, Chat and Webhooks together for local and cross-device Rooms.",
+  "type": "module",
+  "engines": {
+    "dsh": ">=0.3.0-rc.1 <0.3.0",
+    "node": "^24.22.3 || >=26.13.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "dsh-bridge": "0.1.0-rc.18",
+    "dsh-weave": "0.1.0-rc.20",
+    "dsh-chat": "0.1.0-rc.44",
+    "dsh-webhooks": "0.1.0-rc.4"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "locale/",
+    "icon.svg",
+    "README.md",
+    "RELEASES.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "author": "Xiang Bai",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/baixianger/dsh-rooms.git"
+  },
+  "homepage": "https://github.com/baixianger/dsh-rooms#readme",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "chat",
+    "rooms",
+    "team",
+    "bundle"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  }
+}

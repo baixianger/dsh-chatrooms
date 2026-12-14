@@ -1,0 +1,41 @@
+---
+summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
+---
+
+## 0.1.0-rc.9 · 2026-12-14
+
+首个公开发布的安装单元，由私有 `dsh-connect` 改名而来（npm 上 `dsh-connect` 与 `dsh-team` 已被占用）。一个 bundle 挂载 Bridge rc.18、Weave rc.20、Chat rc.44、Webhooks rc.4 与两个管理预设；这四个插件仍是各自独立的包，用户只装本单元。Webhooks 默认 `exposure: off`，只监听本机回环地址。
+
+## 0.1.0-rc.8 · 未发布
+
+Chat rc.43、Weave rc.20、Bridge rc.18。Bridge 新增本机 agent socket 与 CLI，Codex/Claude 等可直接向 DSH 会话发消息。
+
+## 0.1.0-rc.7 · 未发布
+
+Chat rc.43、Weave rc.20、Bridge rc.17。Rooms 自包含设备传输；本套件保留独立 dsh-weave 供需要单独使用 Weave 工具的宿主。
+
+## 0.1.0-rc.6 · 未发布
+
+Chat rc.42、Weave rc.20、Bridge rc.17。DSH `>=0.3.0-rc.1 <0.3.0`。新增本机人类、SuperAgent、TeamAgent 和成员的离线头像选择与随机预览。
+
+Chat rc.42、Weave rc.20、Bridge rc.17。DSH `>=0.3.0-rc.1 <0.3.0`。新增本机人类、SuperAgent、TeamAgent 和成员的离线头像选择与随机预览。
+
+## 0.1.0-rc.5 · 未发布
+
+Chat rc.41、Weave rc.20、Bridge rc.17。DSH `>=0.3.0-rc.1 <0.3.0`。原生 Storage Domain 保存本机群管理身份与交接信息。
+
+## 0.1.0-rc.4 · 未发布
+
+Chat rc.40、Weave rc.20、Bridge rc.17。DSH `>=0.3.0-rc.1 <0.3.0`。新增本机直连限制、邀请开关和「更多」菜单。
+
+## 0.1.0-rc.3 · 未发布
+
+Chat 升至 rc.39，Bridge rc.17、Weave rc.19 不变。DSH `>=0.3.0-rc.1 <0.3.0`。新增群聊头像与设备来源；Team 需要各端同步升级以接受新签名字段。
+
+## 0.1.0-rc.2 · 未发布
+
+锁定 Bridge rc.17、Weave rc.19、Chat rc.38。面向 DSH `>=0.3.0-rc.1 <0.3.0`，新增可选 Team 副本和多线路设备配对。旧房间不自动升级，私网监听默认关闭。
+
+## 0.1.0-rc.1 · 未发布
+
+纯配置 bundle，组合 Bridge rc.17、Weave rc.17 和 Chat rc.37。兼容范围 `>=0.3.0-rc.1 <0.3.0`，不放行尚未验证的正式版。

@@ -1,0 +1,3 @@
+- insert:
+    - id: connect-lab-probe
+      name: ./probe.mjs
