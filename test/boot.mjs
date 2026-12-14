@@ -10,13 +10,13 @@ assert.equal(process.cwd(), '/lab/home/profiles/web');
 const anchor = join(process.env.DSH_INSTALL_DIR, 'package.json');
 const { loadProfileDirectory } = await import(createRequire(anchor).resolve('@deepseek-ai/dsh-app-boot'));
 const manifest = JSON.parse(readFileSync('package.json', 'utf8'));
-assert.deepEqual(Object.keys(manifest.dependencies), ['dsh-rooms']);
+assert.deepEqual(Object.keys(manifest.dependencies), ['dsh-chatrooms']);
 const profile = loadProfileDirectory('dsh', process.cwd(), anchor);
 assert.deepEqual(profile.skippedBundles, []);
 assert.deepEqual(profile.layers.map(layer => layer.packageName), [
-  '@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', 'dsh-rooms',
+  '@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', 'dsh-chatrooms',
 ]);
-const child = spawn('dsh', ['--patch', '/lab/dsh-rooms/test/probe.yml', '--profile', 'web', '--no-open', '--port', '0'], { stdio: ['ignore', 'pipe', 'pipe'] });
+const child = spawn('dsh', ['--patch', '/lab/dsh-chatrooms/test/probe.yml', '--profile', 'web', '--no-open', '--port', '0'], { stdio: ['ignore', 'pipe', 'pipe'] });
 const closed = once(child, 'close');
 const timeout = setTimeout(() => child.kill('SIGKILL'), 45000);
 let ready = false;

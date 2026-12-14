@@ -2,6 +2,10 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
+## 0.1.0-rc.11 · 2026-12-14
+
+再次改名：`dsh-rooms` → `dsh-chatrooms`（`dsh-teams` 与 `dsh-team` 也已被占用）。Chat 钉到 rc.45（去掉 dsh-weave peer）。`dsh-rooms` 会被标记 deprecated 并指向本包。
+
 ## 0.1.0-rc.10 · 2026-12-14
 
 不再依赖独立的 `dsh-weave`：Chat rc.43 起内置设备传输，发现宿主没有 `dshWeave` 服务时自行启动，也不会注册 `weave_*` 工具。本单元现在只挂 Bridge rc.18、Chat rc.44、Webhooks rc.4 与两个预设。容器测试改为不安装 dsh-weave，断言内嵌传输能提供 `dshWeave` 服务、Chat 成功向 Webhooks 注册 `room-member` 目标。

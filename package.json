@@ -1,6 +1,6 @@
 {
-  "name": "dsh-rooms",
-  "version": "0.1.0-rc.10",
+  "name": "dsh-chatrooms",
+  "version": "0.1.0-rc.11",
   "description": "Install Bridge, Chat and Webhooks together for local and cross-device Rooms. Chat ships its own Weave transport.",
   "type": "module",
   "engines": {
@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "dsh-bridge": "0.1.0-rc.18",
-    "dsh-chat": "0.1.0-rc.44",
+    "dsh-chat": "0.1.0-rc.45",
     "dsh-webhooks": "0.1.0-rc.4"
   },
   "exports": {
@@ -38,9 +38,9 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/baixianger/dsh-rooms.git"
+    "url": "git+https://github.com/baixianger/dsh-chatrooms.git"
   },
-  "homepage": "https://github.com/baixianger/dsh-rooms#readme",
+  "homepage": "https://github.com/baixianger/dsh-chatrooms#readme",
   "keywords": [
     "deepseek-harness",
     "dsh",
