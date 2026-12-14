@@ -2,7 +2,7 @@
 # Run from anywhere. No host profile, ports, credentials or mounted write targets.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-COPYFILE_DISABLE=1 tar --format=ustar --exclude=.git --exclude=node_modules --exclude=internal -cf - dsh-{rooms,bridge,weave,chat,webhooks} |
+COPYFILE_DISABLE=1 tar --format=ustar --exclude=.git --exclude=node_modules --exclude=internal -cf - dsh-{rooms,bridge,chat,webhooks} |
   docker run --rm -i --entrypoint sh dsh-lab:0.3.0-rc.1 -ec '
     tar xf -
     export DSH_INSTALL_DIR="$(npm root -g)/@deepseek-ai/dsh"

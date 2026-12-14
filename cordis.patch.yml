@@ -2,8 +2,6 @@
 - insert:
     - id: dsh-bridge
       name: dsh-bridge
-    - id: dsh-weave
-      name: dsh-weave
     - id: dsh-chat
       name: dsh-chat
     - id: preset-team-agent

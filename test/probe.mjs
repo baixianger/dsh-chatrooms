@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import {randomUUID} from 'node:crypto';
 
-export const inject = ['dshBridge', 'dshWeave', 'dshChat', 'sessionController','agents','sessions','workspaceRegistry','sessionPersistence','agentPresets','roomsTeamState','llm'];
+export const inject = ['dshBridge', 'dshWeave', 'dshChat', 'dshWebhooks', 'sessionController','agents','sessions','workspaceRegistry','sessionPersistence','agentPresets','roomsTeamState','llm'];
 export async function apply(ctx) {
   assert.equal(typeof ctx.dshBridge.deliverExternal, 'function');
   assert.equal(typeof ctx.dshWeave.sendTo, 'function');
@@ -98,7 +98,11 @@ export async function apply(ctx) {
   const renewed = await team.createSupervisor({workspaceId,expectedRevision:supervisor.revision+1});
   assert.equal(renewed.managerId,supervisor.managerId);
   assert.notEqual(renewed.runtime,supervisor.runtime);
+  assert.equal(ctx.dshWebhooks.targets.has('session'), true);
+  assert.equal(ctx.dshWebhooks.targets.has('room-member'), true);
+  assert.ok((await ctx.dshWebhooks.targets.list()).every(group => group.kind !== 'weave'));
   console.log('PASS: host projection, selective summaries, no auto-run and SuperAgent replacement');
+  console.log('PASS: Chat registers Team members as a webhook target without dsh-weave installed');
   const withRole=await team.save({roomId,expectedRevision:second.revision,changes:{roles:[{name:'Review',duties:'private-duty'}]}});
   const roleId=withRole.roles[0].id;
   const invite={roomId,roleId,workspaceId,expectedRevision:withRole.revision,confirmInvite:true};

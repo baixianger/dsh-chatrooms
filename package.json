@@ -1,7 +1,7 @@
 {
   "name": "dsh-rooms",
-  "version": "0.1.0-rc.9",
-  "description": "Install Bridge, Weave, Chat and Webhooks together for local and cross-device Rooms.",
+  "version": "0.1.0-rc.10",
+  "description": "Install Bridge, Chat and Webhooks together for local and cross-device Rooms. Chat ships its own Weave transport.",
   "type": "module",
   "engines": {
     "dsh": ">=0.3.0-rc.1 <0.3.0",
@@ -14,7 +14,6 @@
   },
   "dependencies": {
     "dsh-bridge": "0.1.0-rc.18",
-    "dsh-weave": "0.1.0-rc.20",
     "dsh-chat": "0.1.0-rc.44",
     "dsh-webhooks": "0.1.0-rc.4"
   },

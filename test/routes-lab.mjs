@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { access } from 'node:fs/promises';
 await access('/.dockerenv');
 assert.equal(process.cwd(), '/lab/home/profiles/web');
-const {DshWeaveTransport} = await import('dsh-weave');
+// The transport ships inside Chat now; test the installed copy, not a separate package.
+const {DshWeaveTransport} = await import('/lab/home/profiles/web/node_modules/dsh-chat/lib/weave/index.js');
 const create = () => new DshWeaveTransport(undefined, {persistIdentity:false,persistPeers:false,relayMode:'disabled'});
 const a = create(), b = create();
 try {
