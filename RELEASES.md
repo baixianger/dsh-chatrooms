@@ -2,6 +2,10 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
+## 0.1.0-rc.12 · 2026-12-14
+
+显示名称改为 ChatRooms（中英文），替换遗留的"Weave 通信套件 / Weave Connect"；说明文字同步为 Bridge + Chat + Webhooks + 内置 Weave 传输。
+
 ## 0.1.0-rc.11 · 2026-12-14
 
 再次改名：`dsh-rooms` → `dsh-chatrooms`（`dsh-teams` 与 `dsh-team` 也已被占用）。Chat 钉到 rc.45（去掉 dsh-weave peer）。`dsh-rooms` 会被标记 deprecated 并指向本包。

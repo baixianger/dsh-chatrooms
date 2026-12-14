@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Weave Connect",
-    "description": "Install Bridge, Weave and Chat together. Pair trusted hosts in Weave and chat in Rooms. Use this bundle instead of separate installations."
+    "title": "ChatRooms",
+    "description": "Install Bridge, Chat and Webhooks in one step, including the built-in Weave transport. Manage teams and sessions in Rooms and configure webhook ingress in settings."
   }
 }

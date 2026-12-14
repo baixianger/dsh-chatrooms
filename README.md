@@ -1,8 +1,8 @@
 ---
-summary: Weave 通信套件提供一次安装入口；继续使用现有 Bridge、Weave、Chat，不创建新服务或迁移数据。
+summary: ChatRooms 提供一次安装入口：Bridge、Chat、Webhooks 一起装；不创建新服务或迁移数据。
 ---
 
-# Weave 通信套件（dsh-chatrooms）
+# ChatRooms（dsh-chatrooms）
 
 每台机器只需启用一个配置 bundle，依次挂载 Bridge（本机会话）、Chat（Rooms，内置 Weave 传输）、Webhooks（外部事件入口）。配对仍需双方确认；安装不会改变信任关系，也不提供远程桌面或 Web 登录。
 
