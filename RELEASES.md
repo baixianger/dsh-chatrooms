@@ -2,6 +2,10 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
+## 0.1.0-rc.13 · 2026-12-14
+
+Webhooks rc.5: adds the missing `./client` export so the Webhook settings page actually loads in a host.
+
 ## 0.1.0-rc.12 · 2026-12-14
 
 显示名称改为 ChatRooms（中英文），替换遗留的"Weave 通信套件 / Weave Connect"；说明文字同步为 Bridge + Chat + Webhooks + 内置 Weave 传输。
