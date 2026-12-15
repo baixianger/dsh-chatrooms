@@ -2,6 +2,10 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
+## 0.1.0-rc.32 · 2026-12-15 (published)
+
+Chat rc.68: an expanded project in 共享与权限 shows one row per paired machine with its access select; the session list is gone (speech is project-level).
+
 ## 0.1.0-rc.31 · 2026-12-15 (published)
 
 Chat rc.67: settings pass — 共享与权限 is a list of expandable rows (no second-level sidebar), 配对 edits 本机名称 (default system hostname, local only) and no longer shows serial-like host ids, and saving a setting keeps the dialog open until it is closed with the ×.
