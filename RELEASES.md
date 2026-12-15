@@ -2,7 +2,11 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
-## 0.1.0-rc.17 · 2026-12-15
+## 0.1.0-rc.18 · 2026-12-15
+
+Chat rc.50: new rooms get a TeamAgent automatically, and a Team settings section lists the manager directories.
+
+## 0.1.0-rc.17 · 2026-12-15 (published)
 
 Chat rc.49: managers start in their own memory directories (`teamAgentsDir`), and sharing is approved per project in the「共享与权限」settings page.
 
