@@ -2,6 +2,10 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
+## 0.1.0-rc.26 · 2026-12-15 (published)
+
+Chat rc.58: 共享与权限 is project-first (sidebar lists 本机上限, projects and paired machines; a project shows its sessions then machine access; a machine opens its settings in the body), and the gear next to each machine in the Rooms panel is gone.
+
 ## 0.1.0-rc.25 · 2026-12-15 (published)
 
 Chat rc.57: SuperAgent removed — only the per-room TeamAgent and its preset remain. Team state, members, calendar, routines, sharing and webhooks are unchanged.
