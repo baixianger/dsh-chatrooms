@@ -2,7 +2,11 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
-## 0.1.0-rc.21 · 2026-12-15
+## 0.1.0-rc.22 · 2026-12-15
+
+Chat rc.54: room calendar week/month view toggle.
+
+## 0.1.0-rc.21 · 2026-12-15 (published)
 
 Chat rc.53: the room sidebar is three tabs (成员 / 日历 / 设置); team administration sits under members and tasks under the calendar.
 
