@@ -8,7 +8,7 @@ export async function apply(ctx) {
   assert.equal(typeof ctx.dshBridge.deliverExternal, 'function');
   assert.equal(typeof ctx.dshWeave.sendTo, 'function');
   assert.deepEqual(await ctx.dshChat.listRooms(), []);
-  for (const agentPreset of ['team-agent','super-agent']) {
+  for (const agentPreset of ['team-agent']) {
     assert.equal((await ctx.agentPresets.resolve(agentPreset)).id,agentPreset);
     const {sessionId} = await ctx.sessionController.create({agentPreset,cwd:'/lab/home'});
     const agent = ctx.agents.get(sessionId);
@@ -45,21 +45,6 @@ export async function apply(ctx) {
   assert.ok(!events.some(e=>e.type==='assistant/message'));
   console.log('PASS: native archive, replacement and durable project context injection');
   assert.deepEqual(await team.progress({roomId}),{status:'idle',turns:0,at:0});
-  const hidden = await ctx.dshChat.createRoom({name:'Other project'});
-  await team.save({roomId:hidden.id,expectedRevision:0,changes:{summary:'not-selected-summary'}});
-  const supervisor = await team.createSupervisor({workspaceId,expectedRevision:0});
-  await assert.rejects(team.createSupervisor({workspaceId,expectedRevision:0}),/revision conflict/);
-  const selection = {expectedRevision:supervisor.revision,projects:[{roomId,revision:second.revision}]};
-  await assert.rejects(team.shareSummaries({...selection,projects:[...selection.projects,{roomId:hidden.id,revision:99}]}),/conflict/);
-  await team.shareSummaries(selection);
-  const read = await ctx.sessionPersistence.open(supervisor.runtime,'read');
-  const log = await read.read().finally(()=>read.close());
-  const inbox = log.events.filter(e=>e.type==='agent/inbox/spliced');
-  assert.equal(inbox.length,1);
-  assert.match(JSON.stringify(inbox),/handoff-verified/);
-  assert.doesNotMatch(JSON.stringify(inbox),/local-only-decision|not-selected-summary|team-only-task/);
-  assert.match(JSON.stringify(inbox),/planned/);
-  assert.ok(!log.events.some(e=>e.type==='turn/start'));
   // Only in the disposable Docker profile. Drive the real agent loop against a
   // deterministic, offline provider and check exactly what crosses its boundary.
   assert.equal(process.env.DSH_HOME,'/lab/home');
@@ -79,7 +64,7 @@ export async function apply(ctx) {
     }
   }
   ctx.llm.registerAdapter(['rooms-fixture'],new Offline());
-  for(const sid of [second.runtime,supervisor.runtime]){
+  for(const sid of [second.runtime]){
     const agent=ctx.agents.get(sid);
     agent.model.select({provider:'rooms-fixture',model:'offline'});
     agent.followup({id:randomUUID(),role:'user',source:{kind:'plugin:rooms-fixture'},content:[{type:'text',text:'Acknowledge this handoff only.'}]});
@@ -89,19 +74,14 @@ export async function apply(ctx) {
     assert.ok(events.some(e=>e.type==='assistant/message'&&JSON.stringify(e.data).includes('Offline fixture receipt')));
     assert.equal(events.findLast(e=>e.type==='turn/end')?.data.reason.kind,'completed');
   }
-  assert.deepEqual(calls,[{handoff:true,decision:true,excluded:false,task:true},{handoff:true,decision:false,excluded:false,task:false}]);
+  assert.deepEqual(calls,[{handoff:true,decision:true,excluded:false,task:true}]);
   const activity=await team.progress({roomId});
   assert.equal(activity.status,'turn-ended');assert.equal(activity.turns,1);assert.ok(activity.at>0);
-  console.log('PASS: offline provider received two scoped snapshots; native turns completed and projection advanced');
-  await ctx.workspaceRegistry.archiveSession(supervisor.runtime);
-  await assert.rejects(team.shareSummaries(selection),/revision required/);
-  const renewed = await team.createSupervisor({workspaceId,expectedRevision:supervisor.revision+1});
-  assert.equal(renewed.managerId,supervisor.managerId);
-  assert.notEqual(renewed.runtime,supervisor.runtime);
+  console.log('PASS: offline provider received the scoped snapshot; native turn completed and projection advanced');
   assert.equal(ctx.dshWebhooks.targets.has('session'), true);
   assert.equal(ctx.dshWebhooks.targets.has('room-member'), true);
   assert.ok((await ctx.dshWebhooks.targets.list()).every(group => group.kind !== 'weave'));
-  console.log('PASS: host projection, selective summaries, no auto-run and SuperAgent replacement');
+  console.log('PASS: host projection, no auto-run and the SuperAgent hooks are gone');
   console.log('PASS: Chat registers Team members as a webhook target without dsh-weave installed');
   const withRole=await team.save({roomId,expectedRevision:second.revision,changes:{roles:[{name:'Review',duties:'private-duty'}]}});
   const roleId=withRole.roles[0].id;
@@ -119,34 +99,36 @@ export async function apply(ctx) {
   await assert.rejects(team.createMember({...invite,expectedRevision:joined.revision}),/Unassigned/);
   await ctx.workspaceRegistry.archiveSession(sid);
   const unbound=await team.view({roomId});
-  assert.equal(unbound.bindings.length,0);
+  assert.equal(unbound.bindings.length,1);
+  assert.equal(unbound.bindings[0].sessionId,null);
+  assert.equal(unbound.bindings[0].workspaceId,workspaceId);
   assert.ok(!(await ctx.dshChat.listRooms()).find(r=>r.id===roomId).members.some(m=>m.sessionId===sid));
   assert.equal(unbound.roles[0].id,roleId);
-  const replacement=await team.createMember({...invite,expectedRevision:unbound.revision});
+  const replacement=await team.rehostMember({roomId,roleId,expectedRevision:unbound.revision});
   assert.notEqual(replacement.bindings[0].sessionId,sid);
   assert.equal(replacement.bindings[0].roleId,roleId);
-  console.log('PASS: explicit native member invitation and durable role replacement');
+  console.log('PASS: explicit native member invitation and on-demand replacement');
   const workerId=replacement.bindings[0].sessionId;
   const display=await portraits();
   assert.deepEqual(display.avatars,{manager:5,[ref(workerId)]:47});
-  assert.equal(display.superRuntime,renewed.runtime);
+  assert.equal(display.superRuntime,undefined);
   assert.doesNotMatch(JSON.stringify(display),/private-duty|local-only-decision|team-only-task/);
   assert.equal((await team.view({roomId})).revision,replacement.revision);
-  assert.equal(calls.length,2);
+  assert.equal(calls.length,1);
   console.log('PASS: manager and member portraits follow native replacements without model calls or project writes');
   const worker=ctx.agents.get(workerId);
   worker.model.select({provider:'rooms-fixture',model:'offline'});
   const dispatch={roomId,expectedRevision:replacement.revision,taskId:replacement.tasks[0].id,recipient:ref(workerId),confirmExecution:true};
   await assert.rejects(team.dispatchTask({...dispatch,confirmExecution:false}),/confirmation/);
   await assert.rejects(team.dispatchTask({...dispatch,recipient:ref(sid)}),/member/);
-  assert.equal(calls.length,2);
+  assert.equal(calls.length,1);
   const sent=await team.dispatchTask(dispatch);
   assert.equal(sent.tasks[0].dispatch.acknowledged,true);
   assert.equal(sent.tasks[0].status,'dispatched');
   await worker.whenIdle();
   await assert.rejects(team.dispatchTask({...dispatch,expectedRevision:sent.revision}),/Undispatched/);
-  assert.equal(calls.length,3);
-  assert.deepEqual(calls[2],{handoff:false,decision:false,excluded:false,task:true});
+  assert.equal(calls.length,2);
+  assert.deepEqual(calls[1],{handoff:false,decision:false,excluded:false,task:true});
   assert.equal(worker.session.snapshotEvents().findLast(e=>e.type==='turn/end')?.data.reason.kind,'completed');
   assert.equal((await team.view({roomId})).tasks[0].status,'dispatched');
   // The real v4 log must accept the producer-owned source and keep its coordinates.
