@@ -2,7 +2,11 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
-## 0.1.0-rc.18 · 2026-12-15
+## 0.1.0-rc.19 · 2026-12-15
+
+Chat rc.51: a room's settings can delete a local room after confirmation.
+
+## 0.1.0-rc.18 · 2026-12-15 (published)
 
 Chat rc.50: new rooms get a TeamAgent automatically, and a Team settings section lists the manager directories.
 
