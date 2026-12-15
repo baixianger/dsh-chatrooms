@@ -13,15 +13,14 @@ const suite = loadOverlayPatches('dsh', join(root, manifest.dsh.bundle.patch));
 const names = ['dsh-bridge', 'dsh-chat', 'dsh-webhooks'];
 const split = names.map(name => loadOverlayPatches('dsh', join(root, '..', name, 'cordis.patch.yml')));
 
-const ids = ['dsh-bridge', 'dsh-chat', 'preset-team-agent', 'preset-super-agent', 'dsh-webhooks'];
-test('one bundle inserts the three standalone services and two isolated manager presets', () => {
+const ids = ['dsh-bridge', 'dsh-chat', 'preset-team-agent', 'dsh-webhooks'];
+test('one bundle inserts the three standalone services and the TeamAgent preset', () => {
   assert.deepEqual(Object.keys(manifest.dependencies).sort(), [...names].sort());
   assert.deepEqual(composeEntries([suite]), composeEntries(split));
   const rows = composeEntries([suite]);
   assert.deepEqual(rows.map(row => row.id), ids);
-  assert.deepEqual(rows.slice(2, 4).map(row => row.config.id), ['team-agent','super-agent']);
+  assert.deepEqual(rows.slice(2, 3).map(row => row.config.id), ['team-agent']);
   assert.deepEqual(rows[2].config.plugins.map(p => p.name), ['@deepseek-ai/dsh-persona', '@deepseek-ai/dsh-agent-instructions', '@deepseek-ai/dsh-time-context', '@deepseek-ai/dsh-tool-bash', '@deepseek-ai/dsh-tool-pwsh', '@deepseek-ai/dsh-tool-fs', '@deepseek-ai/dsh-tool-fs-search']);
-  assert.deepEqual(rows[3].config.plugins.map(p => p.name), ['@deepseek-ai/dsh-persona', '@deepseek-ai/dsh-agent-instructions', '@deepseek-ai/dsh-time-context', '@deepseek-ai/dsh-tool-fs']);
 });
 
 // Test the real Loader decision, not just the raw patches: inserts append,
