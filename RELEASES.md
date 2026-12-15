@@ -2,6 +2,10 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
+## 0.1.0-rc.28 · 2026-12-15 (published)
+
+Chat rc.60–rc.64: room header follows the DSH session header — room name, member session chips with avatars that open the real session, and a trailing … menu folding overflow members plus Add member. Device state in the Rooms rail is a StateDot. The right panel tabs are 概览 / 成员 / 日历 / 记忆 with a gear opening room settings; 概览 is a room status card (machines, recent work, memory documents). All settings open one fixed 824×800 ChatRooms settings dialog with a section sidebar (profile, sharing, pair, network, team, this room). 此群 gains a Webhook block to list/create this room's webhooks.
+
 ## 0.1.0-rc.27 · 2026-12-15 (published)
 
 Chat rc.59: room right panel layout pass — the members header carries "+", the TeamAgent row owns its actions, 团队管理 is only the collapsed project-memory form, the calendar toolbar is regrouped with tasks before routines, and the panel copy is shorter; fixes missing delete-room labels.
