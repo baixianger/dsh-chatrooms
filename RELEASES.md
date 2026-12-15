@@ -2,6 +2,10 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
+## 0.1.0-rc.15 · 2026-12-15
+
+Chat rc.47: the room's right side is a single sidebar with DSH's SegmentedTabs (members, calendar, tasks, team, settings) instead of the narrow icon rail.
+
 ## 0.1.0-rc.14 · 2026-12-15
 
 Chat rc.46: removed the member-selection helper line and its Clear selection control.
