@@ -20,7 +20,8 @@ test('one bundle inserts the three standalone services and two isolated manager 
   const rows = composeEntries([suite]);
   assert.deepEqual(rows.map(row => row.id), ids);
   assert.deepEqual(rows.slice(2, 4).map(row => row.config.id), ['team-agent','super-agent']);
-  for (const row of rows.slice(2, 4)) assert.deepEqual(row.config.plugins.map(p => p.name), ['@deepseek-ai/dsh-persona']);
+  assert.deepEqual(rows[2].config.plugins.map(p => p.name), ['@deepseek-ai/dsh-persona', '@deepseek-ai/dsh-agent-instructions', '@deepseek-ai/dsh-time-context', '@deepseek-ai/dsh-tool-bash', '@deepseek-ai/dsh-tool-pwsh', '@deepseek-ai/dsh-tool-fs', '@deepseek-ai/dsh-tool-fs-search']);
+  assert.deepEqual(rows[3].config.plugins.map(p => p.name), ['@deepseek-ai/dsh-persona', '@deepseek-ai/dsh-agent-instructions', '@deepseek-ai/dsh-time-context', '@deepseek-ai/dsh-tool-fs']);
 });
 
 // Test the real Loader decision, not just the raw patches: inserts append,
