@@ -2,6 +2,10 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
+## 0.1.0-rc.25 · 2026-12-15 (published)
+
+Chat rc.57: SuperAgent removed — only the per-room TeamAgent and its preset remain. Team state, members, calendar, routines, sharing and webhooks are unchanged.
+
 ## 0.1.0-rc.24 · 2026-12-15 (published)
 
 Chat rc.56: lost member sessions are rebuilt on demand (mention, task, routine, webhook or 「立即重建」), the TeamAgent holds a seat in the room roster, and the members tab gains a 「+」 add-member dialog.
