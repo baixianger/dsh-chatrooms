@@ -2,6 +2,10 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
+## 0.1.0-rc.30 · 2026-12-15 (published)
+
+Chat rc.66: room data ownership pass — TeamAgent directories are <teamAgentsDir>/<roomId> (legacy nested dir moved), the room transcript messages.jsonl lives there (host-written; Team owner mirrors its timeline), only the host deletes its room (including Teams: archive directory, audit entry, room.deleted to linked peers, signed tombstone for offline Team peers), linked-room caches expire after 30 days without host contact, and deletions are audited.
+
 ## 0.1.0-rc.29 · 2026-12-15 (published)
 
 Chat rc.65: the room header always shows the TeamAgent's session chip first, then other member sessions.
