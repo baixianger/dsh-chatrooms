@@ -2,9 +2,13 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
-## 0.1.0-rc.16 · 2026-12-15
+## 0.1.0-rc.17 · 2026-12-15
 
-Chat rc.48: manager presets get their limited tool set (files, time, instructions; bash for TeamAgent only) and manager sessions move to their own memory directories under `teamAgentsDir` (default `$DSH_HOME/team-agents`). Sharing is now granted per project (workspace) in the「共享与权限」settings page.
+Chat rc.49: managers start in their own memory directories (`teamAgentsDir`), and sharing is approved per project in the「共享与权限」settings page.
+
+## 0.1.0-rc.16 · 2026-12-15 (published)
+
+Chat rc.48: manager presets get their limited tool set (files, time, instructions; bash for TeamAgent only).
 
 ## 0.1.0-rc.15 · 2026-12-15
 
