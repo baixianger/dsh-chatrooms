@@ -18,7 +18,7 @@ test('paired Rooms: explicit grants, native messages, targeted group context and
   const ids = ['one', 'two'];
   function peer(name) {
     const ctx = {
-      workspaceRegistry: { archivedSessionIds: [], list: () => [{ id: 'w', title: 'Workspace', sessionIds: ids }] },
+      workspaceRegistry: { archivedSessionIds: [], list: () => [{ id: 'w1', title: 'Workspace one', sessionIds: ['one'] }, { id: 'w2', title: 'Workspace two', sessionIds: ['two'] }] },
       sessions: { list: () => ids.map(id => ({ id, header: { id } })) },
       sessionPersistence: { list: async () => ids.map(id=>({id,agentPreset:'standard'})) },
       agents: { list: () => ids.map(id => ({ id, status: 'idle' })) },
@@ -36,7 +36,7 @@ test('paired Rooms: explicit grants, native messages, targeted group context and
   const bId = await a.weave.trust(await b.weave.ticket());
   const aId = await b.weave.trust(await a.weave.ticket());
   const target = { hostId: bId, sessionId: 'one' };
-  const grant = (sessionId, access) => b.chat.setSessionGrant({ hostId: aId, sessionId, access });
+  const grant = (sessionId, access) => b.chat.setWorkspaceGrant({ hostId: aId, workspaceId: sessionId === 'one' ? 'w1' : 'w2', access });
   assert.deepEqual((await a.chat.remoteSessions())[0].workspaces, []);
   await grant('one', 'read');
   assert.deepEqual((await a.chat.remoteSessions())[0].workspaces[0].sessions.map(s => s.id), ['one']);
@@ -99,6 +99,6 @@ test('paired Rooms: explicit grants, native messages, targeted group context and
   assert.equal(deliveries.length,before+1);
   await b.weave.untrust(aId);
   await b.weave.trust(await a.weave.ticket());
-  assert.deepEqual(await b.chat.sessionGrants(), []);
+  assert.deepEqual(await b.chat.workspaceGrants(), []);
   await assert.rejects(a.chat.remoteHistory(target));
 });

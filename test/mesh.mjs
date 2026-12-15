@@ -46,7 +46,7 @@ test('distributed Team survives a creator partition without replaying mentions o
   for (const local of peers) for (const remote of peers) {
     if (local === remote) continue;
     assert.equal(await local.weave.trust(remote.ticket), remote.hostId);
-    await local.chat.setSessionGrant({ hostId: remote.hostId, sessionId, access: 'send' });
+    await local.chat.setWorkspaceGrant({ hostId: remote.hostId, workspaceId: 'w', access: 'send' });
   }
 
   const { id: roomId } = await a.chat.createRoom({ name: 'Team', distributed: true });
