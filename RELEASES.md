@@ -2,7 +2,11 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
-## 0.1.0-rc.22 · 2026-12-15
+## 0.1.0-rc.23 · 2026-12-15
+
+Chat rc.55: calendar routines (daily/weekdays) wake the room TeamAgent; TeamAgent proposals wait for the owner's confirmation.
+
+## 0.1.0-rc.22 · 2026-12-15 (published)
 
 Chat rc.54: room calendar week/month view toggle.
 
