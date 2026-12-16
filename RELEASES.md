@@ -2,6 +2,10 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
+## 0.1.0-rc.33 · 2026-12-16 (published)
+
+Bridge rc.19 and Webhooks rc.7: message delivery defaults to Steer, so room messages and webhook events enter a running session at its next step instead of waiting for the next turn. Each sender can still choose Follow-up or Inject; webhook bindings carry their own delivery mode and default to Steer. Chat remains rc.68; no room or Chat source changes.
+
 ## 0.1.0-rc.32 · 2026-12-15 (published)
 
 Chat rc.68: an expanded project in 共享与权限 shows one row per paired machine with its access select; the session list is gone (speech is project-level).
