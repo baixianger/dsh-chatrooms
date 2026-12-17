@@ -2,6 +2,10 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
+## 0.1.0-rc.35 · 2026-12-17 (published)
+
+Chat rc.70: ChatRooms header now follows the DSH header language: solid speech-bubble mark, lowercase `chatrooms` wordmark, compact inverted `HARNESS` badge, and the DSH 60px / 24px / 18px typographic rhythm. ChatRooms stays on its own brand and the native DSH sidebar is untouched. Bridge rc.19 and Webhooks rc.7 are unchanged.
+
 ## 0.1.0-rc.34 · 2026-12-17 (published)
 
 Chat rc.69: the Rooms rail now opens with its own ChatRooms brand header and network-node mark, using the same restrained row rhythm as the DSH and AI Dream Factory sidebars. The native DSH sidebar stays unchanged. Bridge rc.19 and Webhooks rc.7 are unchanged.
