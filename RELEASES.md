@@ -2,6 +2,10 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
+## 0.1.0-rc.36 · 2026-12-18 (published)
+
+Chat rc.71: ChatRooms settings use the DSH settings layout and visual treatment (title/header grid, icon navigation, no divider, native cards and rows). Paired machines move from Sharing & permissions into the Pair device section. The TeamAgent root directory can be configured in Profile before any TeamAgent exists and persists across restarts. The duplicate Team section and menu entry are removed. Bridge rc.19 and Webhooks rc.7 are unchanged.
+
 ## 0.1.0-rc.35 · 2026-12-17 (published)
 
 Chat rc.70: ChatRooms header now follows the DSH header language: solid speech-bubble mark, lowercase `chatrooms` wordmark, compact inverted `HARNESS` badge, and the DSH 60px / 24px / 18px typographic rhythm. ChatRooms stays on its own brand and the native DSH sidebar is untouched. Bridge rc.19 and Webhooks rc.7 are unchanged.
