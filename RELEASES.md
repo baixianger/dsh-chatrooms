@@ -2,6 +2,10 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
+## 0.1.0-rc.43 · 2026-12-18 (published)
+
+Chat rc.78: group-level TeamAgent auto-recovery and nightly worklogs, first-class abstract members with lazy Session creation and remote authorized creation, single-delivery unmentioned Team chat, owner-queried TeamAgent presence, shared TeamAgent avatar, preset-scoped team tools, and Shift+Enter to send.
+
 ## 0.1.0-rc.42 · 2026-12-18 (published)
 
 Chat rc.77: TeamAgent root gets a directory picker button that reuses DSH's adaptive directory.browser flow (native OS chooser or remote in-app directory dialog), plus a created-by-default `$DSH_HOME/team-agents` root. Settings yields the native top layer while the picker is open and returns with state intact.
