@@ -2,6 +2,10 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
+## 0.1.0-rc.39 · 2026-12-18 (published)
+
+Chat rc.74: one device name across Profile, Pair, machine lists and new chat messages (with legacy label reconciliation); Rooms search moved from a permanent field to a title-row icon with a keyboard-opened quick-search dialog using DSH's native shortcuts registry. DSH owns Mod+K, so the ChatRooms binding is Mod+Shift+K where DSH permits it.
+
 ## 0.1.0-rc.38 · 2026-12-18 (published)
 
 Chat rc.73: settings spacing and controls now follow the native DSH settings screenshot (row gap, padding, description gutter, type scale, card rows, 36px gray control surface); Profile gains its proper group label and English navigation labels no longer truncate. No host behavior change.
