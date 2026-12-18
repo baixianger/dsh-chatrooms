@@ -2,6 +2,10 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
+## 0.1.0-rc.42 · 2026-12-18 (published)
+
+Chat rc.77: TeamAgent root gets a directory picker button that reuses DSH's adaptive directory.browser flow (native OS chooser or remote in-app directory dialog), plus a created-by-default `$DSH_HOME/team-agents` root. Settings yields the native top layer while the picker is open and returns with state intact.
+
 ## 0.1.0-rc.41 · 2026-12-18 (published)
 
 Chat rc.76: text/name forms keep explicit Save, and the button itself becomes Saved then reverts to Save on the next edit, with no inserted Saved line or layout shift. Discrete local-permission and network-route controls keep autosave in a fixed-height status slot. Pairing-code Copy icon remains.
