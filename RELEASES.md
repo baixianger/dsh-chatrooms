@@ -2,6 +2,10 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
+## 0.1.0-rc.38 · 2026-12-18 (published)
+
+Chat rc.73: settings spacing and controls now follow the native DSH settings screenshot (row gap, padding, description gutter, type scale, card rows, 36px gray control surface); Profile gains its proper group label and English navigation labels no longer truncate. No host behavior change.
+
 ## 0.1.0-rc.37 · 2026-12-18 (published)
 
 Chat rc.72: cleaner ChatRooms empty states and a reusable Chat Room settings section. With no rooms, the right pane is a visual welcome with scattered portraits and a room-name input instead of a small No rooms yet. label. Empty devices offer a direct pair action, and devices without shared sessions render a quiet status row. Chat Room settings now always use a room selector; choosing a room navigates to it, and the room gear opens that same dialog with its room preselected. Bridge rc.19 and Webhooks rc.7 are unchanged.
