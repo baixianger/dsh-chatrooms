@@ -2,6 +2,10 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
+## 0.1.0-rc.40 · 2026-12-18 (published)
+
+Chat rc.75: settings now autosave discrete changes and save text on blur/Enter instead of a Save button per section; the success indicator is a single in-place Saved status. Pairing-code Copy is an icon at the top-right of the field with a checkmark Copied state.
+
 ## 0.1.0-rc.39 · 2026-12-18 (published)
 
 Chat rc.74: one device name across Profile, Pair, machine lists and new chat messages (with legacy label reconciliation); Rooms search moved from a permanent field to a title-row icon with a keyboard-opened quick-search dialog using DSH's native shortcuts registry. DSH owns Mod+K, so the ChatRooms binding is Mod+Shift+K where DSH permits it.
