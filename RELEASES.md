@@ -2,6 +2,10 @@
 summary: 首个可选的 Weave 通信套件，适配 DSH 0.3.0-rc.1。
 ---
 
+## 0.1.0-rc.41 · 2026-12-18 (published)
+
+Chat rc.76: text/name forms keep explicit Save, and the button itself becomes Saved then reverts to Save on the next edit, with no inserted Saved line or layout shift. Discrete local-permission and network-route controls keep autosave in a fixed-height status slot. Pairing-code Copy icon remains.
+
 ## 0.1.0-rc.40 · 2026-12-18 (published)
 
 Chat rc.75: settings now autosave discrete changes and save text on blur/Enter instead of a Save button per section; the success indicator is a single in-place Saved status. Pairing-code Copy is an icon at the top-right of the field with a checkmark Copied state.
